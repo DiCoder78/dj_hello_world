@@ -1,4 +1,9 @@
 from django.shortcuts import render
+from .models import Article
 
 def index(request):
-    return render(request, 'polls/index.html')
+    latest_articles = Article.objects.order_by('-pub_date')[:5]
+    context = {
+        'latest_articles': latest_articles,
+    }
+    return render(request, 'polls/index.html', context)
