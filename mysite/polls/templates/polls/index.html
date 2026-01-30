@@ -1,9 +1,18 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Polls App</title>
+    <title>Articles List</title>
 </head>
 <body>
-    <h1>Hello, world. You're at the polls index.</h1>
+    <h1>Latest Articles</h1>
+    {% if latest_articles %}
+        <ul>
+        {% for article in latest_articles %}
+            <li>{{ article.title }} - {{ article.pub_date }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No articles available.</p>
+    {% endif %}
 </body>
 </html>
